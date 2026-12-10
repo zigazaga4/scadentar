@@ -41,9 +41,11 @@ function render(digest) {
     h(
       "div",
       { class: "alert-body" },
+      // Întâi ce urmează să expire (azi, apoi în zilele următoare), după aceea ce a expirat deja.
+      ["today", "soon"].map((u) => section(u, others.filter((g) => g.urgency === u))),
       serious && section("overdue", digest.groups.filter(isSerious), "🚨 Contracte importante — depășite"),
       serious && h("p", { class: "serious-note" }, "Plătește cât mai repede. După plată, treci „Rest de plată” la 0 în Excel și alerta se oprește."),
-      ["overdue", "today", "soon"].map((u) => section(u, others.filter((g) => g.urgency === u), serious && u === "overdue" ? `Alte scadențe depășite (${others.filter((g) => g.urgency === u).length})` : null)),
+      section("overdue", others.filter((g) => g.urgency === "overdue"), serious ? `Alte scadențe depășite (${others.filter((g) => g.urgency === "overdue").length})` : null),
     ),
     h(
       "div",
